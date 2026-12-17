@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0b0b">
+<title>SteelMaps · Steel Detailing Brochure</title><link rel="icon" href="../logo.png">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,#b3200b 35%,#0d0b0b) 0,#0d0b0b 70%);color:#fff;font:15px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:3px solid #ff4a2e;background:#0d0b0b}
+.logo{background:#fff;border-radius:10px;padding:4px 8px;display:flex}.logo img{height:38px;display:block}
+header b{font-size:17px;display:block;line-height:1.1}header span{font-size:12.5px;color:#ff4a2e}
+main{padding:16px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#book{margin:0 auto;box-shadow:0 18px 50px #0008}
+.page{background:#fff;position:relative}.hot{position:absolute;display:block;border-radius:8px;outline:2px solid transparent;animation:pulse 2.4s ease-in-out 3}.hot:hover{outline-color:#ff4a2e}@keyframes pulse{50%{box-shadow:0 0 0 4px #ff4a2eaa}}.page img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.bar{display:flex;align-items:center;gap:10px}
+.bar button{background:transparent;color:#fff;border:2px solid #ff4a2e;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer}
+#num{min-width:70px;text-align:center;font-weight:700}
+.hint{font-size:13px;opacity:.75;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 10px 20px}
+.cta a{text-decoration:none;font-weight:700;border-radius:12px;padding:11px 16px;min-height:44px;display:flex;align-items:center;background:#b3200b;color:#fff;border:2px solid #b3200b}
+.cta a.alt{background:transparent;border-color:#ff4a2e;color:#ff4a2e}
+footer{text-align:center;font-size:12px;opacity:.7;padding-bottom:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="logo"><img src="../logo.png" alt="SteelMaps Engineering"></div><div><b>Steel Detailing Brochure</b><span>Swipe to turn pages · tap a QR code to open it</span></div></header>
+<main>
+<div id="book"><div class="page"><img src="pages/p1.jpg" alt="Brochure page 1" ><a class="hot" href="https://www.steelmaps.co/" target="_blank" rel="noopener" aria-label="Open link from QR code" style="left:83.84%;top:89.03%;width:10.27%;height:7.94%"></a></div>
+<div class="page"><img src="pages/p2.jpg" alt="Brochure page 2" ></div>
+<div class="page"><img src="pages/p3.jpg" alt="Brochure page 3" loading=lazy><a class="hot" href="https://bharaniacf.github.io/steelmaps-3d/#pipe-rack" target="_blank" rel="noopener" aria-label="Open link from QR code" style="left:78.86%;top:4.12%;width:15.25%;height:11.79%"></a></div>
+<div class="page"><img src="pages/p4.jpg" alt="Brochure page 4" loading=lazy><a class="hot" href="https://bharaniacf.github.io/steelmaps-3d/#tower" target="_blank" rel="noopener" aria-label="Open link from QR code" style="left:78.86%;top:4.12%;width:15.25%;height:11.79%"></a></div>
+<div class="page"><img src="pages/p5.jpg" alt="Brochure page 5" loading=lazy><a class="hot" href="https://bharaniacf.github.io/steelmaps-3d/#skid-checkered" target="_blank" rel="noopener" aria-label="Open link from QR code" style="left:78.86%;top:4.12%;width:15.25%;height:11.79%"></a></div>
+<div class="page"><img src="pages/p6.jpg" alt="Brochure page 6" loading=lazy><a class="hot" href="https://bharaniacf.github.io/steelmaps-3d/#skid-grating" target="_blank" rel="noopener" aria-label="Open link from QR code" style="left:78.86%;top:4.12%;width:15.25%;height:11.79%"></a></div>
+<div class="page"><img src="pages/p7.jpg" alt="Brochure page 7" loading=lazy><a class="hot" href="https://bharaniacf.github.io/steelmaps-3d/#stair-removable" target="_blank" rel="noopener" aria-label="Open link from QR code" style="left:78.86%;top:4.12%;width:15.25%;height:11.79%"></a></div>
+<div class="page"><img src="pages/p8.jpg" alt="Brochure page 8" loading=lazy><a class="hot" href="https://www.steelmaps.co/" target="_blank" rel="noopener" aria-label="Open link from QR code" style="left:83.84%;top:77.64%;width:11.49%;height:8.91%"></a></div></div>
+<div class="bar"><button id="prev" aria-label="Previous page">&#8592;</button><div id="num">1 / 8</div><button id="next" aria-label="Next page">&#8594;</button></div>
+</main>
+<div class="cta"><a href="SteelMaps-Steel-Detailing-Brochure.pdf" download>Download PDF</a><a class="alt" href="../">Explore 3D models</a><a class="alt" href="tel:+918667837185">Call +91 86678 37185</a><a class="alt" href="mailto:bharani.rajan@steelmaps.co">Email us</a><a class="alt" href="https://www.steelmaps.co/">steelmaps.co</a></div>
+<footer>SteelMaps Engineering · Dubai | India</footer>
+<script src="page-flip.browser.js"></script>
+<script>
+{
+const W=1100,H=Math.round(1100*11/8.5);
+const book=document.getElementById('book'),num=document.getElementById('num');
+const availH=innerHeight-190, portrait=innerWidth<innerHeight*1.15||innerWidth<700;
+let w=portrait?Math.min(innerWidth-20,560):Math.floor(Math.min((innerWidth-40)/2,availH*8.5/11));
+if(portrait&&innerWidth>=700)w=Math.min(w,Math.floor(availH*8.5/11));
+const h=Math.round(w*11/8.5);
+book.style.width=(portrait?w:2*w)+'px';book.style.height=h+'px';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pf=new St.PageFlip(book,{width:w,height:h,size:'fixed',showCover:true,usePortrait:true,maxShadowOpacity:.5,mobileScrollSupport:true,flippingTime:reduce?1:900,clickEventForward:true});
+pf.loadFromHTML(document.querySelectorAll('.page'));
+const upd=()=>{num.textContent=(pf.getCurrentPageIndex()+1)+' / 8'};
+pf.on('flip',upd);
+document.getElementById('prev').onclick=()=>pf.flipPrev();
+document.getElementById('next').onclick=()=>pf.flipNext();
+addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')pf.flipNext();if(ev.key==='ArrowLeft')pf.flipPrev()});
+if(!reduce)setTimeout(()=>{if(pf.getCurrentPageIndex()===0)pf.flipNext('bottom')},2000);
+}
+</script></body></html>
