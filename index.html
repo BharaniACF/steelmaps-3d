@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0b0b">
+<title>SteelMaps · Steel detailing 3D models</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--p:#b3200b;--a:#ff4a2e;--dk:#0d0b0b;--bg:light-dark(#f1f4f4,#0f1414);--ink:light-dark(#121717,#eef2f2);--hl:light-dark(#b3200b,#ff4a2e);--card:light-dark(#ffffffee,#151b1bee)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Exo 2",system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+header{position:fixed;inset:0 0 auto;z-index:2;background:var(--dk);color:#fff;padding:10px 14px 0;border-bottom:3px solid var(--a)}
+.top{display:flex;align-items:center;gap:12px}
+.logo{background:#fff;border-radius:10px;padding:4px 8px;display:flex;flex:none}
+.logo img{height:42px;width:auto;display:block}
+.top b{display:block;font-size:17px;font-weight:900;line-height:1.1}
+.top span{font-size:12.5px;color:var(--a)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;border:1px solid color-mix(in srgb,var(--a) 60%,transparent);border-radius:22px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--a);border-color:var(--a);color:var(--dk);font-weight:700}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;touch-action:none}
+#info{position:fixed;left:12px;right:12px;bottom:12px;z-index:2;background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 6px 24px #0003;border-left:5px solid var(--hl);backdrop-filter:blur(6px)}
+#info h1{margin:0;font-size:26px;line-height:1.1;font-weight:900;color:var(--hl)}
+#w{display:inline-block;margin:6px 0 2px;background:var(--dk);color:var(--a);border-radius:20px;padding:3px 12px;font-size:13.5px;font-weight:700}
+#d{margin:2px 0 0;font-size:14px}
+#load{font-size:13px;color:var(--hl);min-height:1em}
+.cta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cta a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:12px;padding:8px 10px;min-height:44px;display:flex;align-items:center;justify-content:center;background:var(--p);color:#fff}
+.cta a.alt{background:transparent;color:var(--hl);border:2px solid var(--hl)}
+.by{margin-top:8px;font-size:12px;opacity:.75}
+</style>
+</head><body>
+<header><div class="top"><div class="logo"><img src="logo.png" alt="SteelMaps Engineering"></div><div><b>Steel Detailing in 3D</b><span>Spin and zoom the model</span></div></div>
+<nav id="nav"></nav></header>
+<div id="stage"></div>
+<div id="info"><h1 id="t"></h1><div id="w"></div><p id="d"></p><div id="load"></div>
+<div class="cta"><a href="tel:+918667837185">Call</a><a class="alt" href="mailto:bharani.rajan@steelmaps.co">Email</a><a class="alt" href="https://www.steelmaps.co/">steelmaps.co</a></div>
+<div class="by">Detailed by SteelMaps Engineering · Dubai | India</div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+{
+const M=[
+ ['pipe-rack','Pipe rack modules','Four modular frames with bracing, detailed for shop assembly','46.4 t · 22 members · 774 parts'],
+ ['tower','Turbine support tower','Braced multi-level tower with framed platforms','19.1 t · 54 members · 485 parts'],
+ ['skid-checkered','Skid with checkered plate','Equipment skid with pipe supports and stair access','17.6 t · 40 members · 379 parts'],
+ ['skid-grating','Skid with grating','Grated equipment skid with handrail and access stair','13.3 t · 30 members · 356 parts'],
+ ['stair-platform','Stair platform','Access platform with stair, grating and handrail','1.5 t · 13 members · 109 parts'],
+ ['stair-removable','Stair platform, removable handrail','Platform and stair with bolted, removable handrail','2.8 t · 17 members · 153 parts']];
+const nav=document.getElementById('nav'),stage=document.getElementById('stage'),load=document.getElementById('load');
+nav.innerHTML=M.map(m=>`<a href="#${m[0]}" id="n-${m[0]}">${m[1]}</a>`).join('');
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(r.domElement);
+const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f99,1.6));const sun=new THREE.DirectionalLight(0xffffff,1.6);scene.add(sun);
+const cam=new THREE.PerspectiveCamera(30,1,0.01,5000);const ctl=new OrbitControls(cam,r.domElement);ctl.enableDamping=true;
+const loader=new GLTFLoader(),cache={};let cur=null;
+function size(){r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;const H=document.querySelector('header').offsetHeight,C=document.getElementById('info').offsetHeight+12;cam.setViewOffset(innerWidth,innerHeight,0,Math.round((C-H)/2),innerWidth,innerHeight);cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+function show(id){
+ const m=M.find(x=>x[0]===id)||M[0];
+ document.getElementById('t').textContent=m[1];document.getElementById('d').textContent=m[2];document.getElementById('w').textContent=m[3];
+ nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.id==='n-'+m[0]));
+ document.getElementById('n-'+m[0]).scrollIntoView({inline:'center',block:'nearest'});
+ const put=g=>{if(cur)scene.remove(cur);cur=g;scene.add(g);
+  const b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),R=b.getSize(new THREE.Vector3()).length()/2;
+  const d=new THREE.Vector3(Math.sin(.7)*.88,.47,Math.cos(.7)*.88);
+  cam.position.copy(c).addScaledVector(d,R/Math.sin(THREE.MathUtils.degToRad(15))*(innerWidth<innerHeight?1.6:1.1));
+  cam.near=R/100;cam.far=R*50;cam.updateProjectionMatrix();ctl.target.copy(c);ctl.update();sun.position.set(c.x+R,c.y+R*2,c.z+R);load.textContent=''};
+ if(cache[m[0]])return put(cache[m[0]]);
+ load.textContent='Loading…';
+ loader.load('models/'+m[0]+'.json',g=>{g.scene.traverse(o=>{if(o.isMesh){o.material.side=THREE.DoubleSide;o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),new THREE.LineBasicMaterial({color:0x1b2430,transparent:true,opacity:.35})))}});cache[m[0]]=g.scene;put(g.scene)},
+  e=>{load.textContent='Loading '+(e.loaded/1048576).toFixed(1)+' MB'},()=>{load.textContent='Model could not load'});
+}
+const go=()=>{show(location.hash.slice(1));size()};addEventListener('hashchange',go);go();
+r.setAnimationLoop(()=>{ctl.update();r.render(scene,cam)});
+}
+</script>
+</body></html>
